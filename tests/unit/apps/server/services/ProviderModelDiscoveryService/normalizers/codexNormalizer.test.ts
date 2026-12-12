@@ -1,7 +1,7 @@
 /**
  * Codex discovery curated list: a ChatGPT-account (OAuth) token runs
- * only curated subscription candidates, including GPT-6.1 Sol and GPT-6 Astra.
- * API-key credentials see the full curated catalog.
+ * only curated subscription candidates. API-key credentials see the full
+ * curated catalog.
  */
 
 const getSecret = jest.fn();
@@ -25,14 +25,14 @@ afterAll(() => {
 });
 
 describe('discoverCodexModels', () => {
-  it('restricts a ChatGPT-account (OAuth) token to the supported slice, incl gpt-5.5', async () => {
+  it('restricts a ChatGPT-account (OAuth) token to the supported slice', async () => {
     // A JWT-looking secret is treated as OAuth.
     getSecret.mockResolvedValue('eyJhbGciOi.payload.sig');
 
     const models = await discoverCodexModels();
     const ids = models.map((m) => m.modelId).sort();
 
-    expect(ids).toEqual(['gpt-5.4', 'gpt-5.4-mini', 'gpt-5.5', 'gpt-6-astra', 'gpt-6.1-sol']);
+    expect(ids).toEqual(['gpt-6-astra', 'gpt-6.1-sol']);
     expect(models.find((model) => model.modelId === 'gpt-6-astra')).toMatchObject({
       displayName: 'GPT-6 Astra',
       family: 'gpt-6',
@@ -51,14 +51,17 @@ describe('discoverCodexModels', () => {
       supportsVision: true,
       supportsTools: true,
     });
-    // The blocked -codex variants are gone.
-    expect(ids).not.toContain('gpt-5.2-codex');
+    // Retired models are not offered.
+    expect(ids).not.toContain('gpt-5.5');
+    expect(ids).not.toContain('gpt-5.4');
+    expect(ids).not.toContain('gpt-5.4-mini');
     expect(ids).not.toContain('gpt-5.3-codex');
+    expect(ids).not.toContain('gpt-5.2');
     expect(ids).not.toContain('codex-latest');
     expect(models.every((model) => model.supportsVision)).toBe(true);
   });
 
-  it('returns the full curated catalog (incl gpt-5.5) for an API-key credential', async () => {
+  it('returns the full curated catalog for an API-key credential', async () => {
     getSecret.mockResolvedValue('sk-not-a-jwt');
     // Public /v1/models call fails → falls back to the curated list only.
     global.fetch = jest.fn(async () => ({ ok: false, status: 401 })) as unknown as typeof fetch;
@@ -68,9 +71,13 @@ describe('discoverCodexModels', () => {
 
     expect(ids).toContain('gpt-6.1-sol');
     expect(ids).toContain('gpt-6-astra');
-    expect(ids).toContain('gpt-5.5');
-    expect(ids).toContain('gpt-5.4');
     expect(ids).toContain('gpt-5.2-codex'); // curated list is unfiltered for API keys
+    expect(ids).not.toContain('gpt-5.5');
+    expect(ids).not.toContain('gpt-5.4');
+    expect(ids).not.toContain('gpt-5.4-mini');
+    expect(ids).not.toContain('gpt-5.3-codex');
+    expect(ids).not.toContain('gpt-5.2');
+    expect(ids).not.toContain('codex-latest');
     expect(models.every((model) => model.supportsVision)).toBe(true);
   });
 
