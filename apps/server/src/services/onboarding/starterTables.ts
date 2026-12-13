@@ -42,7 +42,7 @@ const SAMPLE_NOTE = 'Example row: edit or delete it.';
 
 // --- dates -------------------------------------------------------------------
 
-const DAY_MS = 86_400_000;
+import { addDays, DAY_MS } from '@snaglet/shared/utils';
 
 function dateMs(date: string): number {
   return Date.UTC(
@@ -50,10 +50,6 @@ function dateMs(date: string): number {
     Number(date.slice(5, 7)) - 1,
     Number(date.slice(8, 10))
   );
-}
-
-function addDays(date: string, days: number): string {
-  return new Date(dateMs(date) + days * DAY_MS).toISOString().slice(0, 10);
 }
 
 /** Today in the user's time zone, `YYYY-MM-DD`. */

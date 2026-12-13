@@ -11,7 +11,8 @@
  */
 import { clean, group, LEAD, NUMBER_WORDS, type MonthPhrase, type MonthRange } from './monthPhrase';
 
-const DAY_MS = 24 * 60 * 60 * 1000;
+import { addDays, DAY_MS } from '@snaglet/shared/utils';
+export { addDays };
 const MONTH_SHORT = [
   'Jan',
   'Feb',
@@ -36,9 +37,6 @@ function format(date: Date): string {
   return date.toISOString().slice(0, 10);
 }
 
-export function addDays(day: string, days: number): string {
-  return format(new Date(parseDay(day).getTime() + days * DAY_MS));
-}
 
 /** The Monday on or before `day`. */
 function weekStart(day: string): string {

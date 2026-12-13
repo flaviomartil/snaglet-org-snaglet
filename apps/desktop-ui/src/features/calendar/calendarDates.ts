@@ -5,6 +5,9 @@
  * between ISO instants and wall time in an explicit IANA zone via `Intl`.
  */
 
+import { addDays, DAY_MS } from '@snaglet/shared/utils';
+export { addDays };
+
 export type CalendarZoom = 'month' | 'week' | '3day' | 'day' | 'year';
 /** The zoom a user picks and we store; `3day` is what `week` becomes when narrow. */
 export type StoredZoom = 'month' | 'week' | 'day' | 'year';
@@ -19,7 +22,6 @@ export const THREE_DAY_PX = 700;
 export const NARROW_PANE_PX = 520;
 export const NARROW_DAY_PX = 380;
 
-const DAY_MS = 86_400_000;
 const MONTHS = [
   'January',
   'February',
@@ -49,14 +51,6 @@ function dayNumber(day: string): number {
   return Math.round(Date.UTC(y, m - 1, d) / DAY_MS);
 }
 
-function fromDayNumber(n: number): string {
-  const date = new Date(n * DAY_MS);
-  return `${date.getUTCFullYear()}-${pad(date.getUTCMonth() + 1)}-${pad(date.getUTCDate())}`;
-}
-
-export function addDays(day: string, delta: number): string {
-  return fromDayNumber(dayNumber(day) + delta);
-}
 
 export function diffDays(a: string, b: string): number {
   return dayNumber(a) - dayNumber(b);

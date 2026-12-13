@@ -14,8 +14,10 @@ import {
 } from '@snaglet/shared/utils';
 import { badInput } from '@server/services/ToolService/tools/database/_shared/input';
 
+import { addDays, DAY_MS } from '@snaglet/shared/utils';
+export { addDays };
+
 export const DATE_ONLY = /^\d{4}-\d{2}-\d{2}$/;
-const DAY_MS = 86_400_000;
 
 function dateMs(date: string): number {
   return Date.UTC(
@@ -23,10 +25,6 @@ function dateMs(date: string): number {
     Number(date.slice(5, 7)) - 1,
     Number(date.slice(8, 10))
   );
-}
-
-export function addDays(date: string, days: number): string {
-  return new Date(dateMs(date) + days * DAY_MS).toISOString().slice(0, 10);
 }
 
 /** Windows of at most CALENDAR_OCCURRENCES_MAX_DAYS covering from..to (inclusive), `to` exclusive in each. */

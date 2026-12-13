@@ -201,7 +201,7 @@ function toIso(value: Date | string | null | undefined): string | null {
   return Number.isNaN(parsed.getTime()) ? null : parsed.toISOString();
 }
 
-const DAY_MS = 24 * 60 * 60 * 1000;
+import { DAY_MS } from '@snaglet/shared/utils';
 /** Freshness thresholds (days) — deterministic, documented, testable. */
 const FRESH_DAYS = 7;
 const RECENTLY_REFERENCED_DAYS = 14;

@@ -20,7 +20,7 @@ export const REPEAT_WEEKDAYS: readonly TableRepeatWeekday[] = [
   'SU',
 ];
 
-const DAY_MS = 86_400_000;
+import { DAY_MS } from './dateTime';
 
 // days
 

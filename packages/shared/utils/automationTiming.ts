@@ -38,9 +38,9 @@ const rruleLib = (
   Reflect.get(rruleModule, 'RRule') ? rruleModule : Reflect.get(rruleModule, 'default')
 ) as typeof rruleModule;
 
+import { addDays, DAY_MS } from './dateTime';
 const MINUTE_MS = 60_000;
 const HOUR_MS = 3_600_000;
-const DAY_MS = 86_400_000;
 /** Longest interval: 7 days. */
 export const AUTOMATION_MAX_EVERY_MS = 7 * DAY_MS;
 /** A person's interval floor: one minute (the schedules floor). */
@@ -270,11 +270,6 @@ export function intervalWindowMs(window: IntervalWindow): number {
   return (span > 0 ? span : span + 24 * 60) * MINUTE_MS;
 }
 
-function addDays(day: string, days: number): string {
-  const date = new Date(`${day}T00:00:00Z`);
-  date.setUTCDate(date.getUTCDate() + days);
-  return date.toISOString().slice(0, 10);
-}
 
 /**
  * The instants the window that opens on `day` (YYYY-MM-DD in `tz`) opens and

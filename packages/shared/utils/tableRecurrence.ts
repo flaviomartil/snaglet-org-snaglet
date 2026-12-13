@@ -84,8 +84,9 @@ const BYDAY_ITEM = /^([+-]?(?:[1-9]|[1-4]\d|5[0-3]))?(MO|TU|WE|TH|FR|SA|SU)$/;
 const SIGNED_INT_LIST = /^[+-]?\d{1,3}(,[+-]?\d{1,3})*$/;
 const WALL_DATE = /^(\d{4})-(\d{2})-(\d{2})$/;
 const WALL_DATE_TIME = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})$/;
+import { DAY_MS } from './dateTime';
+
 const ZONE_NAME = /^[A-Za-z][A-Za-z0-9_+\-/]*$/;
-const DAY_MS = 86_400_000;
 /** Hard cap on occurrences walked in one call (skip-to-upcoming, COUNT checks). */
 export const TABLE_REPEAT_SCAN_LIMIT = 5000;
 
