@@ -24,7 +24,7 @@ describe('refuseForeignFields', () => {
     expect(() => refuseForeignFields('doc', 'create', { sql: undefined }, OP_FIELDS)).not.toThrow();
   });
 
-  it('accepts shared fields on every op', () => {
+  it('accepts a field on every op once it is listed as shared', () => {
     expect(() => refuseForeignFields('doc', 'create', { id: 'doc-1' }, OP_FIELDS)).toThrow(
       'doc create: `id` belongs to op update, not create. Nothing was changed.'
     );

@@ -11,8 +11,6 @@ import {
 } from '@server/services/ToolService/handlers/agents/mcp';
 import { refuseForeignFields } from '@server/services/ToolService/lib/refuseForeignFields';
 
-type Input = Record<string, unknown>;
-
 /**
  * mcp(op) — MCP servers as one entity tool:
  * list | get | create | update | delete | restore | test | set_credential.
