@@ -16,13 +16,11 @@ import {
   type TableOrigin,
   type TableProjectFilter,
 } from '@snaglet/shared/types';
-import { AppError } from '@snaglet/shared/utils';
+import { AppError, badRequest } from '@snaglet/shared/utils';
 
 const CONTROL_CHARACTERS = /[\u0000-\u001f\u007f-\u009f]/;
 
-export function tableBadRequest(message: string): AppError {
-  return new AppError(message, ErrorCode.VALIDATION_ERROR, HTTP_STATUS.BAD_REQUEST);
-}
+export const tableBadRequest = badRequest;
 
 /**
  * Automations change only through AutomationService (the automation

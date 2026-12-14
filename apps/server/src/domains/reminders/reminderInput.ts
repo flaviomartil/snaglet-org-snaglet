@@ -17,7 +17,7 @@ import {
   type ReminderUnit,
   type UpdateReminderSettingsRequest,
 } from '@snaglet/shared/types';
-import { AppError, isRecord } from '@snaglet/shared/utils';
+import { AppError, badRequest, isRecord } from '@snaglet/shared/utils';
 
 /** Most advance reminders one item keeps. */
 const MAX_REMINDER_OFFSETS = 10;
@@ -33,9 +33,7 @@ const UNIT_MS: Record<ReminderUnit, number> = {
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const ID = /^[A-Za-z0-9_.:-]{1,200}$/;
 
-export function reminderBadRequest(message: string): AppError {
-  return new AppError(message, ErrorCode.VALIDATION_ERROR, 400);
-}
+export const reminderBadRequest = badRequest;
 
 function reminderNotFound(message: string): AppError {
   return new AppError(message, ErrorCode.NOT_FOUND, 404);
