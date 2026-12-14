@@ -15,7 +15,7 @@
  *   back.
  */
 import type { DbQueryable } from '@snaglet/db/db';
-import { ErrorCode, type TableFieldRecurrence, type TableFieldType } from '@snaglet/shared/types';
+import type { TableFieldRecurrence, TableFieldType } from '@snaglet/shared/types';
 import { AppError, badRequest } from '@snaglet/shared/utils';
 import { findField, storedRecurrence } from './fieldRows';
 import { fieldConflict } from './fieldSchema';

@@ -574,7 +574,6 @@ async function executeTrim(
 
 // Helpers
 
-/** 400 — the caller asked for something this thread cannot do. */
 async function assertThreadExists(threadId: string): Promise<void> {
   const thread = await Threads.findById(threadId);
   if (!thread) {

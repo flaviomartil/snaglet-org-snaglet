@@ -8,7 +8,7 @@ import {
 } from '@snaglet/db/tables/table_catalog';
 import { TableFields } from '@snaglet/db/tables/table_fields';
 import { ErrorCode, type TableField } from '@snaglet/shared/types';
-import { AppError, badRequest, getErrorMessage } from '@snaglet/shared/utils';
+import { AppError, getErrorMessage } from '@snaglet/shared/utils';
 import { assertFieldSchema, physicalTable } from '../table_fields/fieldSchema';
 
 export interface EntrySchema {
@@ -17,7 +17,9 @@ export interface EntrySchema {
   schemaVersion: string;
 }
 
-export const entryBadRequest = badRequest;
+export function entryBadRequest(message: string): AppError {
+  return new AppError(message, ErrorCode.VALIDATION_ERROR, 400);
+}
 
 export function entryConflict(message: string, details?: Record<string, unknown>): AppError {
   return new AppError(message, ErrorCode.CONFLICT, 409, true, details);

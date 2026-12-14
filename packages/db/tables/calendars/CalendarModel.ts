@@ -10,12 +10,7 @@ import {
   ErrorCode,
   type CalendarColor,
 } from '@snaglet/shared/types';
-import {
-  AppError,
-  badRequest,
-  CALENDAR_COLOR_FORMATS,
-  normalizeCalendarColor,
-} from '@snaglet/shared/utils';
+import { AppError, CALENDAR_COLOR_FORMATS, normalizeCalendarColor } from '@snaglet/shared/utils';
 
 export interface CalendarRow {
   id: string;
@@ -66,7 +61,9 @@ function toCalendar(raw: RawCalendar): CalendarRow {
   };
 }
 
-export const calendarBadRequest = badRequest;
+export function calendarBadRequest(message: string): AppError {
+  return new AppError(message, ErrorCode.VALIDATION_ERROR, 400);
+}
 
 /** Translate only a calendar FK race; unrelated FK failures retain their meaning. */
 export function mapCalendarForeignKeyError(error: unknown): never {

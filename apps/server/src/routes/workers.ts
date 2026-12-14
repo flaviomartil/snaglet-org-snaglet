@@ -20,7 +20,7 @@ import { Router, type Request, type Response } from 'express';
 import { isAutomaticLocalIntelligenceEnabled } from '@server/config/localIntelligencePolicy';
 import { asyncHandler } from '@server/middleware';
 import { sendOk } from '@server/utils/http';
-import { ErrorCode, HTTP_STATUS, isWorkerMode } from '@snaglet/shared/types';
+import { isWorkerMode } from '@snaglet/shared/types';
 import type { WorkerQueueDepth, WorkerStatusResponse } from '@snaglet/shared/types';
 import { badRequest, getErrorMessage } from '@snaglet/shared/utils';
 import { logger } from '@server/config/logger';

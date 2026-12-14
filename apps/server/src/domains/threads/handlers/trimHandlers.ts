@@ -17,12 +17,10 @@
 
 import type { Router } from 'express';
 import { badRequest, isRecord } from '@snaglet/shared/utils';
-import {
-  ErrorCode,
-  HTTP_STATUS,
-  type ThreadTrimApplyRequest,
-  type ThreadTrimmedBroadcast,
-  type ThreadTrimPreviewRequest,
+import type {
+  ThreadTrimApplyRequest,
+  ThreadTrimmedBroadcast,
+  ThreadTrimPreviewRequest,
 } from '@snaglet/shared/types';
 import { asyncHandler } from '@server/middleware';
 import { sendOk } from '@server/utils/http';

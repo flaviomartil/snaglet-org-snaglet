@@ -28,7 +28,6 @@ import {
 import { visibleThreadRowSql } from '@snaglet/db/tables/threads/visibility';
 import { GHOST_AGENT_ID, GHOST_MEMBER_ID } from '@snaglet/shared/constants';
 import {
-  ErrorCode,
   TABLE_ENTRY_SEARCH_DEFAULT_LIMIT,
   TABLE_ENTRY_SEARCH_MAX_EXCLUDE,
   TABLE_ENTRY_SEARCH_MAX_LIMIT,
