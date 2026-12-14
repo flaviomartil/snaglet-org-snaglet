@@ -33,6 +33,7 @@
  * interval never changes how much work a call does.
  */
 import * as rruleModule from 'rrule';
+import { DAY_MS } from './dateTime';
 import { tableDateTimeLocalDate, tableWallMsToInstant, tableZoneWallMs } from './tableDateTime';
 import { REPEAT_WEEKDAYS, type TableRepeatWeekday } from './tableRepeatPeriods';
 import type { Options as RRuleOptions, RRule as RRuleType } from 'rrule';
@@ -84,8 +85,6 @@ const BYDAY_ITEM = /^([+-]?(?:[1-9]|[1-4]\d|5[0-3]))?(MO|TU|WE|TH|FR|SA|SU)$/;
 const SIGNED_INT_LIST = /^[+-]?\d{1,3}(,[+-]?\d{1,3})*$/;
 const WALL_DATE = /^(\d{4})-(\d{2})-(\d{2})$/;
 const WALL_DATE_TIME = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})$/;
-import { DAY_MS } from './dateTime';
-
 const ZONE_NAME = /^[A-Za-z][A-Za-z0-9_+\-/]*$/;
 /** Hard cap on occurrences walked in one call (skip-to-upcoming, COUNT checks). */
 export const TABLE_REPEAT_SCAN_LIMIT = 5000;

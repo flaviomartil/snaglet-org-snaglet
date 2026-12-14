@@ -10,8 +10,8 @@
  * windows counted from today. Dates are `YYYY-MM-DD` in the user's zone.
  */
 import { clean, group, LEAD, NUMBER_WORDS, type MonthPhrase, type MonthRange } from './monthPhrase';
+import { addDays } from '@snaglet/shared/utils';
 
-import { addDays, DAY_MS } from '@snaglet/shared/utils';
 export { addDays };
 const MONTH_SHORT = [
   'Jan',
@@ -32,11 +32,6 @@ export function parseDay(day: string): Date {
   const [y, m, d] = day.split('-').map(Number) as [number, number, number];
   return new Date(Date.UTC(y, m - 1, d));
 }
-
-function format(date: Date): string {
-  return date.toISOString().slice(0, 10);
-}
-
 
 /** The Monday on or before `day`. */
 function weekStart(day: string): string {

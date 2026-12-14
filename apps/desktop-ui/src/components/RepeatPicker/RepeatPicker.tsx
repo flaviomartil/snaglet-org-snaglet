@@ -85,6 +85,7 @@ const INTERVAL_PARTS: { key: keyof RepeatEvery; name: string; word: string; max:
   { key: 'days', name: 'Days', word: 'day', max: 999 },
   { key: 'hours', name: 'Hours', word: 'hour', max: 23 },
   { key: 'minutes', name: 'Minutes', word: 'minute', max: 59 },
+  { key: 'seconds', name: 'Seconds', word: 'second', max: 59 },
 ];
 
 const dayName = (n: number) => (n === -1 ? 'last day' : ordinal(n));
@@ -272,7 +273,10 @@ export function RepeatPicker({
     update({
       ends:
         ends === 'on'
-          ? { kind: 'on', date: s.ends.kind === 'on' ? s.ends.date : addDays(s.anchor.slice(0, 10), 90) }
+          ? {
+              kind: 'on',
+              date: s.ends.kind === 'on' ? s.ends.date : addDays(s.anchor.slice(0, 10), 90),
+            }
           : ends === 'after'
             ? { kind: 'after', count: s.ends.kind === 'after' ? s.ends.count : 10 }
             : { kind: 'never' },

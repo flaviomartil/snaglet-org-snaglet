@@ -23,6 +23,7 @@ import {
   type AutomationWhen,
   type AutomationWhenInput,
 } from '../types/automations';
+import { addDays, DAY_MS } from './dateTime';
 import { tableDateTimeToUtc } from './tableDateTime';
 import {
   describeTableRepeat,
@@ -38,7 +39,6 @@ const rruleLib = (
   Reflect.get(rruleModule, 'RRule') ? rruleModule : Reflect.get(rruleModule, 'default')
 ) as typeof rruleModule;
 
-import { addDays, DAY_MS } from './dateTime';
 const MINUTE_MS = 60_000;
 const HOUR_MS = 3_600_000;
 /** Longest interval: 7 days. */
@@ -269,7 +269,6 @@ export function intervalWindowMs(window: IntervalWindow): number {
   const span = minuteOfDay(window.end) - minuteOfDay(window.start);
   return (span > 0 ? span : span + 24 * 60) * MINUTE_MS;
 }
-
 
 /**
  * The instants the window that opens on `day` (YYYY-MM-DD in `tz`) opens and

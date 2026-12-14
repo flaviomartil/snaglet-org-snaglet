@@ -11,7 +11,12 @@
  */
 import type { DbQueryable } from '@snaglet/db/db';
 import { CUSTOM_TABLES_SCHEMA } from '@snaglet/db/runtime/postgres/readerRole';
-import { DAY_MS, tableRepeatProblem, tableRepeatWallTime, type TableRepeat } from '@snaglet/shared/utils';
+import {
+  DAY_MS,
+  tableRepeatProblem,
+  tableRepeatWallTime,
+  type TableRepeat,
+} from '@snaglet/shared/utils';
 import type { RepeatOp } from '../table_history/types';
 
 export type OccurrenceKind = 'done' | 'skipped' | 'moved';

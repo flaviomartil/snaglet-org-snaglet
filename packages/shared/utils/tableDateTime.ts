@@ -6,12 +6,12 @@
  * {@link tableDateTimeToUtc}'s canonical form.
  */
 
+import { DAY_MS } from './dateTime';
+
 const ISO_DATE_TIME =
   /^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2})(?::(\d{2})(?:\.(\d{1,6}))?)?(Z|[+-]\d{2}(?::?\d{2})?)?)?$/;
 
 /** IANA names only, so the zone can be embedded in SQL as a literal. */
-import { DAY_MS } from './dateTime';
-
 const ZONE_NAME = /^[A-Za-z][A-Za-z0-9_+\-/]*$/;
 
 export interface ParsedTableDateTime {

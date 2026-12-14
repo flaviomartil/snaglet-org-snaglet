@@ -51,7 +51,6 @@ function dayNumber(day: string): number {
   return Math.round(Date.UTC(y, m - 1, d) / DAY_MS);
 }
 
-
 export function diffDays(a: string, b: string): number {
   return dayNumber(a) - dayNumber(b);
 }
