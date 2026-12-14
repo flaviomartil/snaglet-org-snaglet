@@ -19,7 +19,6 @@ import type { TableEntryValue, TableSelectOptionColor } from '@snaglet/shared/ty
 import {
   addDays,
   ConflictError,
-  DAY_MS,
   tableDateTimeLocalDate,
   userTimeZone,
 } from '@snaglet/shared/utils';
@@ -47,14 +46,6 @@ const EXAMPLE_NOTE = 'Example row: delete it when you are ready.';
 const SAMPLE_NOTE = 'Example row: edit or delete it.';
 
 // --- dates -------------------------------------------------------------------
-
-function dateMs(date: string): number {
-  return Date.UTC(
-    Number(date.slice(0, 4)),
-    Number(date.slice(5, 7)) - 1,
-    Number(date.slice(8, 10))
-  );
-}
 
 /** Today in the user's time zone, `YYYY-MM-DD`. */
 function localToday(): string {
