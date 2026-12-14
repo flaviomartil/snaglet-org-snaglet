@@ -6,6 +6,8 @@
  */
 import { CALENDAR_OCCURRENCES_MAX_DAYS } from '@snaglet/shared/types';
 import {
+  addDays,
+  DAY_MS,
   instantToWallTime,
   isKnownTimeZone,
   parseTableDateTime,
@@ -13,9 +15,6 @@ import {
   tableDateTimeToUtc,
 } from '@snaglet/shared/utils';
 import { badInput } from '@server/services/ToolService/tools/database/_shared/input';
-
-import { addDays, DAY_MS } from '@snaglet/shared/utils';
-export { addDays };
 
 export const DATE_ONLY = /^\d{4}-\d{2}-\d{2}$/;
 

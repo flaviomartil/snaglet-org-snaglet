@@ -10,7 +10,7 @@
  */
 
 import { getDb } from '@snaglet/db';
-import { getErrorMessage } from '@snaglet/shared/utils';
+import { DAY_MS, getErrorMessage } from '@snaglet/shared/utils';
 import { logger } from '@server/config/logger';
 
 // Card shape (limited to what current data can ground)
@@ -201,7 +201,6 @@ function toIso(value: Date | string | null | undefined): string | null {
   return Number.isNaN(parsed.getTime()) ? null : parsed.toISOString();
 }
 
-import { DAY_MS } from '@snaglet/shared/utils';
 /** Freshness thresholds (days) — deterministic, documented, testable. */
 const FRESH_DAYS = 7;
 const RECENTLY_REFERENCED_DAYS = 14;

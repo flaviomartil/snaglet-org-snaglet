@@ -12,7 +12,6 @@
 import { clean, group, LEAD, NUMBER_WORDS, type MonthPhrase, type MonthRange } from './monthPhrase';
 import { addDays } from '@snaglet/shared/utils';
 
-export { addDays };
 const MONTH_SHORT = [
   'Jan',
   'Feb',

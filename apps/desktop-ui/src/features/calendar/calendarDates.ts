@@ -6,7 +6,6 @@
  */
 
 import { addDays, DAY_MS } from '@snaglet/shared/utils';
-export { addDays };
 
 export type CalendarZoom = 'month' | 'week' | '3day' | 'day' | 'year';
 /** The zoom a user picks and we store; `3day` is what `week` becomes when narrow. */

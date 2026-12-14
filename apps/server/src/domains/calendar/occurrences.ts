@@ -46,7 +46,9 @@ import {
   type CalendarTruncatedRow,
 } from '@snaglet/shared/types';
 import {
+  addDays,
   AppError,
+  DAY_MS,
   isTableRepeatOverdue,
   tableDateTimeToUtc,
   tableRepeatIntervalOccurrences,
@@ -63,8 +65,6 @@ import {
   automationOccurrences,
   type IntervalWindowDay,
 } from './automationOccurrences';
-
-import { addDays, DAY_MS } from '@snaglet/shared/utils';
 
 const DATE_ONLY = /^\d{4}-\d{2}-\d{2}$/;
 const ZONE = /^[A-Za-z0-9_+\-/]+$/;
